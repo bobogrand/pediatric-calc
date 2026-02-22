@@ -1,0 +1,270 @@
+/* ========================================
+   소아 마취 계산기 - 스타일시트
+   Pediatric Anesthesia Calculator
+   ======================================== */
+
+:root {
+  --primary: #2563eb;
+  --primary-dark: #1d4ed8;
+  --primary-light: #dbeafe;
+  --bg: #f0f4f8;
+  --card-bg: #ffffff;
+  --text: #1e293b;
+  --text-muted: #64748b;
+  --border: #e2e8f0;
+  --success: #059669;
+  --warning: #d97706;
+  --radius: 12px;
+  --shadow: 0 1px 3px rgba(0,0,0,0.08), 0 1px 2px rgba(0,0,0,0.06);
+  --shadow-md: 0 4px 6px rgba(0,0,0,0.07), 0 2px 4px rgba(0,0,0,0.06);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Noto Sans KR', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+  min-height: 100vh;
+}
+
+.container {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 20px 16px 40px;
+}
+
+/* ---- Header ---- */
+header {
+  text-align: center;
+  padding: 32px 0 24px;
+}
+
+header h1 {
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: var(--primary-dark);
+  letter-spacing: -0.5px;
+}
+
+.subtitle {
+  font-size: 0.875rem;
+  color: var(--text-muted);
+  margin-top: 4px;
+}
+
+/* ---- Input Section ---- */
+.input-section {
+  background: var(--card-bg);
+  border-radius: var(--radius);
+  padding: 24px;
+  box-shadow: var(--shadow);
+  border: 1px solid var(--border);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  align-items: flex-end;
+}
+
+.input-group {
+  flex: 1;
+  min-width: 140px;
+}
+
+.input-group label {
+  display: block;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--text);
+  margin-bottom: 6px;
+}
+
+.input-group input {
+  width: 100%;
+  padding: 10px 14px;
+  font-size: 1rem;
+  border: 2px solid var(--border);
+  border-radius: 8px;
+  outline: none;
+  transition: border-color 0.2s;
+  background: #f8fafc;
+}
+
+.input-group input:focus {
+  border-color: var(--primary);
+  background: #fff;
+}
+
+.input-group input::placeholder {
+  color: #94a3b8;
+  font-size: 0.85rem;
+}
+
+#calculateBtn {
+  flex-shrink: 0;
+  padding: 10px 32px;
+  font-size: 1rem;
+  font-weight: 600;
+  color: #fff;
+  background: var(--primary);
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.1s;
+  min-width: 120px;
+}
+
+#calculateBtn:hover {
+  background: var(--primary-dark);
+}
+
+#calculateBtn:active {
+  transform: scale(0.97);
+}
+
+/* ---- Results Section ---- */
+.results-section {
+  margin-top: 28px;
+}
+
+.results-section h2 {
+  font-size: 1.125rem;
+  font-weight: 700;
+  color: var(--text);
+  margin-bottom: 16px;
+  padding-left: 4px;
+}
+
+.results-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+}
+
+/* ---- Result Card ---- */
+.result-card {
+  background: var(--card-bg);
+  border-radius: var(--radius);
+  padding: 16px;
+  box-shadow: var(--shadow);
+  border: 1px solid var(--border);
+  transition: box-shadow 0.2s, transform 0.2s;
+}
+
+.result-card:hover {
+  box-shadow: var(--shadow-md);
+  transform: translateY(-1px);
+}
+
+.card-icon {
+  font-size: 1.5rem;
+  margin-bottom: 6px;
+}
+
+.card-title {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--text);
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+}
+
+.card-value {
+  font-size: 1.35rem;
+  font-weight: 800;
+  color: var(--primary);
+  margin: 6px 0 4px;
+  line-height: 1.3;
+  word-break: break-word;
+}
+
+.card-label {
+  font-size: 0.7rem;
+  color: var(--text-muted);
+}
+
+/* ---- Footer ---- */
+footer {
+  margin-top: 36px;
+  text-align: center;
+  padding: 20px 0;
+  border-top: 1px solid var(--border);
+}
+
+.disclaimer {
+  font-size: 0.75rem;
+  color: var(--warning);
+  font-weight: 500;
+  line-height: 1.5;
+}
+
+.reference {
+  font-size: 0.7rem;
+  color: var(--text-muted);
+  margin-top: 8px;
+}
+
+/* ---- Responsive ---- */
+@media (max-width: 600px) {
+  .container {
+    padding: 12px 12px 32px;
+  }
+
+  header {
+    padding: 20px 0 16px;
+  }
+
+  header h1 {
+    font-size: 1.4rem;
+  }
+
+  .input-section {
+    flex-direction: column;
+    padding: 16px;
+  }
+
+  .input-group {
+    min-width: 100%;
+  }
+
+  #calculateBtn {
+    width: 100%;
+    padding: 12px;
+  }
+
+  .results-grid {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  .card-value {
+    font-size: 1.15rem;
+  }
+}
+
+/* ---- Animation ---- */
+.results-section {
+  animation: fadeIn 0.3s ease-out;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ---- Error State ---- */
+.input-group input.error {
+  border-color: #ef4444;
+  background: #fef2f2;
+}

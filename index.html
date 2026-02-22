@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>소아 마취 계산기 | Pediatric Anesthesia Calculator</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>소아 마취 계산기</h1>
+      <p class="subtitle">Pediatric Anesthesia Calculator</p>
+    </header>
+
+    <section class="input-section">
+      <div class="input-group">
+        <label for="age">나이 (개월)</label>
+        <input type="number" id="age" min="0" max="216" step="1" placeholder="0 ~ 216개월">
+      </div>
+      <div class="input-group">
+        <label for="weight">몸무게 (kg)</label>
+        <input type="number" id="weight" min="0.5" max="100" step="0.1" placeholder="0.5 ~ 100 kg">
+      </div>
+      <button id="calculateBtn" onclick="calculate()">계산하기</button>
+    </section>
+
+    <section class="results-section" id="results" style="display:none;">
+      <h2>계산 결과</h2>
+      <div class="results-grid">
+
+        <div class="result-card" id="card-blade">
+          <div class="card-icon">🔦</div>
+          <div class="card-title">블레이드 사이즈</div>
+          <div class="card-value" id="val-blade">-</div>
+          <div class="card-label">Laryngoscope Blade</div>
+        </div>
+
+        <div class="result-card" id="card-mask">
+          <div class="card-icon">😷</div>
+          <div class="card-title">Facial Mask</div>
+          <div class="card-value" id="val-mask">-</div>
+          <div class="card-label">안면 마스크 사이즈</div>
+        </div>
+
+        <div class="result-card" id="card-lma">
+          <div class="card-icon">🫁</div>
+          <div class="card-title">LMA 사이즈</div>
+          <div class="card-value" id="val-lma">-</div>
+          <div class="card-label">Laryngeal Mask Airway</div>
+        </div>
+
+        <div class="result-card" id="card-ett">
+          <div class="card-icon">🔧</div>
+          <div class="card-title">ET Tube 사이즈</div>
+          <div class="card-value" id="val-ett">-</div>
+          <div class="card-label">Endotracheal Tube (ID mm)</div>
+        </div>
+
+        <div class="result-card" id="card-depth">
+          <div class="card-icon">📏</div>
+          <div class="card-title">고정깊이</div>
+          <div class="card-value" id="val-depth">-</div>
+          <div class="card-label">Fixation Depth at Lip</div>
+        </div>
+
+        <div class="result-card" id="card-hr">
+          <div class="card-icon">💓</div>
+          <div class="card-title">심박수</div>
+          <div class="card-value" id="val-hr">-</div>
+          <div class="card-label">Heart Rate (bpm)</div>
+        </div>
+
+        <div class="result-card" id="card-map">
+          <div class="card-icon">🩸</div>
+          <div class="card-title">평균혈압</div>
+          <div class="card-value" id="val-map">-</div>
+          <div class="card-label">MAP (mmHg)</div>
+        </div>
+
+        <div class="result-card" id="card-mac">
+          <div class="card-icon">💨</div>
+          <div class="card-title">MAC Sevo</div>
+          <div class="card-value" id="val-mac">-</div>
+          <div class="card-label">Sevoflurane MAC (%)</div>
+        </div>
+
+        <div class="result-card" id="card-tv">
+          <div class="card-icon">🌬️</div>
+          <div class="card-title">Tidal Volume</div>
+          <div class="card-value" id="val-tv">-</div>
+          <div class="card-label">일회호흡량 (mL)</div>
+        </div>
+
+        <div class="result-card" id="card-rr">
+          <div class="card-icon">🫀</div>
+          <div class="card-title">호흡수</div>
+          <div class="card-value" id="val-rr">-</div>
+          <div class="card-label">Respiratory Rate (회/분)</div>
+        </div>
+
+      </div>
+    </section>
+
+    <footer>
+      <p class="disclaimer">
+        본 계산기는 참고용이며, 실제 임상 판단을 대체하지 않습니다.<br>
+        반드시 담당 마취과 전문의의 판단을 따르십시오.
+      </p>
+      <p class="reference">
+        참고: Morgan & Mikhail's Clinical Anesthesiology, Miller's Anesthesia, APLS Guidelines
+      </p>
+    </footer>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
